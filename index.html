@@ -6,8 +6,8 @@
 <link rel="stylesheet" href="https://v8.js-dos.com/latest/js-dos.css">
 <style>
   body { margin: 0; min-height: 100vh; background: #210a06 url('./background.webp') center top / cover fixed no-repeat; color: #fff1df; font: 16px system-ui; }
-  .qr { position: fixed; left: 16px; bottom: 16px; width: 132px; height: 132px; image-rendering: pixelated; }
-  body:has(#play[hidden]) .qr { position: static; display: block; margin-top: 12px; }
+  .qr { position: fixed; left: 0; bottom: 0; width: 132px; height: 132px; image-rendering: pixelated; }
+  @media (max-width: 1279px) { body:has(#play[hidden]) .qr { position: static; display: block; } }
   .play-panel { text-align: center; }
   .controls { display: inline-block; background: #190a07e8; padding: 8px 12px; border-radius: 4px; }
   .credit { position: fixed; right: 16px; bottom: 16px; z-index: 1; color: #ffc16e; background: #190a07ed; padding: 8px 12px; border-radius: 4px; }
@@ -26,9 +26,9 @@
   <p class="controls">Press Enter at the Doom title screen to open the main menu. Use the arrow keys to move, Ctrl to fire, and Space to open doors.</p>
   <p id="error" role="alert" hidden></p>
   </div>
-  <img class="qr" src="./titcoin-qr.png" width="132" height="132" alt="TITCOIN QR code">
   <a class="credit" href="https://x.com/TheJimmyKibble" target="_blank" rel="noopener noreferrer">@TheJimmyKibble on X</a>
 </main>
+<img class="qr" src="./titcoin-qr.png" width="132" height="132" alt="TITCOIN QR code">
 <script src="https://v8.js-dos.com/latest/js-dos.js"></script>
 <script>
   const error = document.querySelector("#error");
