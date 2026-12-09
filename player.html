@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Play Doom · Orange Haired Edition</title>
+<link rel="stylesheet" href="https://v8.js-dos.com/latest/js-dos.css">
+<style>
+  html, body { height: 100%; margin: 0; background: #140705; color: #fff1df; font: 15px system-ui; }
+  #stage { position: fixed; inset: 0; background: #140705 url('./social-card.jpg') center / contain no-repeat; }
+  #start { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 10px; }
+  #start[hidden], #dos[hidden] { display: none; }
+  #dos { position: absolute; inset: 0; background: #000; }
+  button, a { color: #ffe0b5; background: #231107; font: inherit; padding: 8px 14px; border: 1px solid #ed974a; }
+  button { background: #ff9b47; color: #1a0b05; font-weight: 700; cursor: pointer; }
+  #status { max-width: 24rem; margin: 0; padding: 4px 8px; background: #231107; }
+  #status:empty { display: none; }
+</style>
+<main id="stage" aria-label="DOOM Orange Haired Edition">
+  <div id="start">
+    <button id="play" type="button">Play Doom</button>
+    <a href="./" target="_blank" rel="noopener">Open full game page</a>
+    <p id="status" role="status"></p>
+  </div>
+  <div id="dos" aria-label="Doom game" hidden></div>
+</main>
+<script src="https://v8.js-dos.com/latest/js-dos.js"></script>
+<script>
+  const start = document.querySelector("#start");
+  const status = document.querySelector("#status");
+  const player = document.querySelector("#dos");
+  document.querySelector("#play").addEventListener("click", () => {
+    try {
+      if (typeof Dos !== "function") throw new Error("The browser emulator could not load.");
+      player.hidden = false;
+      Dos(player, {
+        url: new URL("./doom.jsdos", location.href).href,
+        autoStart: true,
+        renderAspect: "4/3",
+        quickSave: false
+      });
+      start.hidden = true;
+    } catch (error) {
+      player.hidden = true;
+      status.textContent = error.message + " Open the full game page to play.";
+    }
+  });
+</script>
+</html>
