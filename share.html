@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DOOM · Orange Haired Edition</title>
+
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://gitscum.github.io/doom-orange-haired-edition/share.html">
+<meta property="og:title" content="DOOM · Orange Haired Edition">
+<meta property="og:description" content="Play the Orange Haired Edition of Doom right in your browser.">
+<meta property="og:image" content="https://gitscum.github.io/doom-orange-haired-edition/social-card.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="675">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@TheJimmyKibble">
+<meta name="twitter:title" content="DOOM · Orange Haired Edition">
+<meta name="twitter:description" content="Play the Orange Haired Edition of Doom right in your browser.">
+<meta name="twitter:image" content="https://gitscum.github.io/doom-orange-haired-edition/social-card.jpg">
+<meta name="twitter:image:alt" content="DOOM Orange Haired Edition with the orange-haired character against a volcanic landscape">
+<link rel="stylesheet" href="https://v8.js-dos.com/latest/js-dos.css">
+<style>
+  body { margin: 0; min-height: 100vh; background: #210a06 url('./background.webp') center top / cover fixed no-repeat; color: #fff1df; font: 16px system-ui; }
+  .qr { position: fixed; left: 0; bottom: 0; width: 132px; height: 132px; image-rendering: pixelated; }
+  @media (max-width: 1279px) { body:has(#play[hidden]) .qr { position: static; display: block; } }
+  .play-panel { text-align: center; }
+  .controls { display: inline-block; background: #190a07e8; padding: 8px 12px; border-radius: 4px; }
+  .credit { position: fixed; right: 16px; bottom: 16px; z-index: 1; color: #ffc16e; background: #190a07ed; padding: 8px 12px; border-radius: 4px; }
+  body:has(#play[hidden]) .credit { position: static; display: inline-block; margin: 10px 0 0; }
+  @media (max-width: 600px) { .credit { position: static; display: inline-block; } }
+  main { max-width: 960px; margin: 0 auto; padding: 24px; }
+  h1 { color: #ff983f; font-size: clamp(1.5rem, 5vw, 3rem); margin: 0 0 12px; }
+  #dos { height: min(70vh, 68vw); min-height: 260px; background: #080706; }
+  #play { padding: 10px 18px; background: #ff983f; color: #20130d; border: 0; font: inherit; font-weight: 700; cursor: pointer; }
+  p { color: #d6c6b8; line-height: 1.5; }
+</style>
+<main aria-label="DOOM Orange Haired Edition">
+  <div class="play-panel">
+  <button id="play" type="button">Play Doom</button>
+  <div id="dos" aria-label="Doom game" hidden></div>
+  <p class="controls">Press Enter at the Doom title screen to open the main menu. Use the arrow keys to move, Ctrl to fire, and Space to open doors.</p>
+  <p id="error" role="alert" hidden></p>
+  </div>
+  <a class="credit" href="https://x.com/TheJimmyKibble" target="_blank" rel="noopener noreferrer">@TheJimmyKibble on X</a>
+</main>
+<img class="qr" src="./titcoin-qr.png" width="132" height="132" alt="TITCOIN QR code">
+<script src="https://v8.js-dos.com/latest/js-dos.js"></script>
+<script>
+  const error = document.querySelector("#error");
+  const play = document.querySelector("#play");
+  const player = document.querySelector("#dos");
+  play.addEventListener("click", () => {
+    error.hidden = true;
+    try {
+      if (typeof Dos !== "function") throw new Error("The emulator could not load. Check your connection and reload.");
+      player.hidden = false;
+      Dos(player, {
+        url: new URL("doom.jsdos", location.href).href,
+        autoStart: true,
+        renderAspect: "4/3",
+        quickSave: false
+      });
+      play.hidden = true;
+    } catch (problem) {
+      player.hidden = true;
+      error.textContent = problem.message;
+      error.hidden = false;
+    }
+  });
+</script>
+</html>
